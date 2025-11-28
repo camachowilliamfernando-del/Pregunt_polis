@@ -1,0 +1,201 @@
+/* ---------------------------------------------------
+    ESTILO GENERAL DE LA PÁGINA
+--------------------------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1a0033, #000);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fondo animado de partículas */
+body::before {
+  content: "";
+  position: fixed;
+  width: 200%;
+  height: 200%;
+  background: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPe4Mk03kxBhuHACx4YkJPMkRMxsK5BlbRqg&s);
+  opacity: 0.25;
+  animation: moveParticles 40s linear infinite;
+  z-index: -1;
+}
+
+@keyframes moveParticles {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-500px, -500px); }
+}
+
+/* Contenedor principal */
+.container {
+  width: 90%;
+  max-width: 850px;
+  margin: auto;
+  margin-top: 40px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+  animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.titulo {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: #ff6bff;
+  text-shadow: 0 0 20px #ff00ff;
+}
+
+/* Ocultar pantallas */
+.oculto {
+  display: none;
+}
+
+/* ---------------------------------------------------
+    BOTONES
+--------------------------------------------------- */
+
+.btn {
+  width: 100%;
+  margin: 15px auto;
+  padding: 15px;
+  background: linear-gradient(45deg, #ff00cc, #6600ff);
+  border: none;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: 700;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.6);
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px #ff00ff;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Respuestas dinamicas */
+.answer-btn {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 18px;
+  border-radius: 15px;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.answer-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.03);
+}
+
+.correcto {
+  background: #00ff88 !important;
+  color: #000;
+  box-shadow: 0 0 15px #00ff88;
+}
+
+.incorrecto {
+  background: #ff0040 !important;
+  color: #fff;
+  box-shadow: 0 0 15px #ff0040;
+}
+
+/* ---------------------------------------------------
+    TEMPORIZADOR
+--------------------------------------------------- */
+
+#timerContainer {
+  width: 100%;
+  height: 18px;
+  background: #440066;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+#timerBar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #00ffcc, #00ffff);
+  transition: width 1s linear;
+}
+
+/* ---------------------------------------------------
+    PREGUNTA
+--------------------------------------------------- */
+
+.pregunta-box {
+  padding: 20px;
+  background: rgba(0, 0, 50, 0.4);
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.4);
+}
+
+/* ---------------------------------------------------
+    PANTALLA FINAL
+--------------------------------------------------- */
+
+#final {
+  text-align: center;
+}
+
+.final-title {
+  font-size: 40px;
+  text-shadow: 0 0 20px #00ffff;
+}
+
+.puntaje-final {
+  font-size: 30px;
+  margin-top: 10px;
+  color: #00ffcc;
+}
+
+/* Animación de victoria */
+@keyframes pulseWin {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.win {
+  animation: pulseWin 1s infinite;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 28px;
+  }
+
+  .btn, .answer-btn {
+    font-size: 16px;
+    padding: 10px;
+  }
+}

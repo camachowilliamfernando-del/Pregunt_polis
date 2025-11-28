@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mega Trivia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <header class="hero">
+    <h1 class="titulo">🔥 Mega Trivia Interactiva 🔥</h1>
+    <p>3 temas • 3 niveles • 10 preguntas • Animaciones • Sonidos</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- MENÚ TEMAS -->
+    <section id="menuTema" class="panel">
+      <h2>Elige un tema</h2>
+      <button onclick="seleccionarTema('quimica')" class="btn tema">🧪 Química</button>
+      <button onclick="seleccionarTema('biologia')" class="btn tema">🧬 Biología</button>
+      <button onclick="seleccionarTema('anatomia')" class="btn tema">🩻 Anatomía</button>
+    </section>
+
+    <!-- MENÚ NIVELES -->
+    <section id="menuNivel" class="panel oculto">
+      <h2 id="tituloNivel"></h2>
+      <button onclick="seleccionarNivel('bajo')" class="btn nivel">⭐ Bajo</button>
+      <button onclick="seleccionarNivel('medio')" class="btn nivel">⭐⭐ Medio</button>
+      <button onclick="seleccionarNivel('alto')" class="btn nivel">⭐⭐⭐ Alto</button>
+      <button onclick="volverTema()" class="btn volver">⬅ Volver</button>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="juego" class="panel oculto">
+      <div class="top">
+        <div class="timer-bar">
+          <div id="timer-fill"></div>
+        </div>
+        <p>Puntaje: <span id="puntaje">0</span>/10</p>
+        <p>Pregunta <span id="contador">1</span>/10</p>
+      </div>
+
+      <h2 id="pregunta"></h2>
+
+      <div id="opciones" class="opciones"></div>
+
+      <button id="btn-next" class="btn next oculto" onclick="siguiente()">Siguiente ➜</button>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="panel oculto">
+      <h2 id="tituloFinal"></h2>
+      <p id="textoFinal"></p>
+      <button onclick="reiniciar()" class="btn reiniciar">🔁 Jugar de nuevo</button>
+      <button onclick="volverTema()" class="btn volver">⬅ Menú principal</button>
+    </section>
+
+  </main>
+
+  <audio id="sound-correct" src="correct.mp3"></audio>
+  <audio id="sound-wrong" src="wrong.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
